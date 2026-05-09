@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://o8f41mfsnb8y"]
+
+[ext_resource type="Script" uid="uid://dhmw06l4coyot" path="res://_scripts/player.gd" id="1_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://bgkuwu4xx5b6h" path="res://scenes/character.tscn" id="2_feb5d"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mwb40"]
+albedo_color = Color(0.14985982, 0.5579778, 0.27406946, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_80nbo"]
+material = SubResource("StandardMaterial3D_mwb40")
+size = Vector2(25, 25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e2o6t"]
+size = Vector3(25, 0, 25)
+
+[sub_resource type="Environment" id="Environment_yqjtg"]
+
+[node name="Game" type="Node3D" unique_id=926583294]
+
+[node name="Player" type="Node" parent="." unique_id=1786439396 node_paths=PackedStringArray("_character", "_camera")]
+script = ExtResource("1_e2o6t")
+_character = NodePath("../Character")
+_camera = NodePath("../Camera3D")
+
+[node name="SunLight" type="DirectionalLight3D" parent="." unique_id=242950342]
+transform = Transform3D(0.41275474, 0.58907497, -0.69471157, 0, 0.76271343, 0.64673656, 0.9108422, -0.26694357, 0.31481358, -4.245328, 5.0180316, 0.72229815)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=371839376]
+transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 0, 3.7384467, 3.5359058)
+
+[node name="Character" parent="." unique_id=848586722 instance=ExtResource("2_feb5d")]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=625679187]
+
+[node name="FloorMesh" type="MeshInstance3D" parent="Floor" unique_id=661865461]
+mesh = SubResource("PlaneMesh_80nbo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=71378615]
+shape = SubResource("BoxShape3D_e2o6t")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1662120143]
+environment = SubResource("Environment_yqjtg")
